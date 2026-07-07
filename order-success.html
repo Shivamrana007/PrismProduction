@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-signin-client_id" content="379854816930-or0etbcuu6r6ok9ca1i9m2em64efiprk.apps.googleusercontent.com" />
+    <title>Order Success | Prism Production</title>
+    <meta name="description" content="Your order is confirmed. Prism Production has received your payment and will start work soon." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="glass-nav">
+      <div class="nav-container">
+        <a href="index.html" class="logo">Prism Production</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="services.html">What We Offer</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="reviews.html">Client Reviews</a>
+          <a href="about.html">About</a>
+          <a href="orders.html">My Orders</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn-secondary" href="tel:+917858944993">Call Support</a>
+          <a class="btn-accent" href="order.html">New Order</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section-padding order-success-page">
+      <div class="container">
+        <div class="success-spark success-spark-left"></div>
+        <div class="success-spark success-spark-right"></div>
+        <div class="glass-card payment-card payment-confirmation success-stage">
+          <div class="payment-card-body" style="text-align:center;">
+            <span class="eyebrow">Payment Received</span>
+            <h1>Your order is confirmed.</h1>
+            <p>Thank you for completing your payment. Prism Production will review your booking and send a confirmation to your inbox shortly.</p>
+            <div class="success-icon" style="margin:1.5rem auto 1rem;">✓</div>
+            <div id="success-method" class="payment-session-notice"></div>
+            <div id="success-email-note" class="payment-status-banner" style="margin-top:1rem;"></div>
+            <div class="contact-actions" style="justify-content:center; gap:1rem; margin-top:1.5rem;">
+              <a class="btn-accent" href="orders.html">View My Orders</a>
+              <a class="btn-secondary" href="contact.html">Contact Support</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="feedback-popup" class="site-modal" aria-hidden="true">
+      <div class="site-modal-backdrop" data-close-feedback="true"></div>
+      <div class="site-modal-body feedback-modal-body" role="dialog" aria-modal="true" aria-labelledby="feedback-popup-title">
+        <button class="site-modal-close" type="button" aria-label="Close" data-close-feedback="true">×</button>
+        <span class="eyebrow">Share Feedback</span>
+        <h2 id="feedback-popup-title">How was your payment and ordering experience?</h2>
+        <p>Give a quick rating and one short review to help us improve.</p>
+        <form id="feedback-form" class="feedback-form">
+          <input id="feedback-rating" type="hidden" name="rating" value="0" />
+          <div class="feedback-stars" role="radiogroup" aria-label="Rate your experience out of 5">
+            <button type="button" class="feedback-star" data-star="1" aria-label="1 star">☆</button>
+            <button type="button" class="feedback-star" data-star="2" aria-label="2 stars">☆</button>
+            <button type="button" class="feedback-star" data-star="3" aria-label="3 stars">☆</button>
+            <button type="button" class="feedback-star" data-star="4" aria-label="4 stars">☆</button>
+            <button type="button" class="feedback-star" data-star="5" aria-label="5 stars">☆</button>
+          </div>
+          <textarea id="feedback-comment" name="comment" rows="4" placeholder="Write your feedback" required></textarea>
+          <div class="site-modal-actions">
+            <button class="btn-accent" type="submit">Submit Feedback</button>
+            <button class="btn-secondary" type="button" data-close-feedback="true">Skip</button>
+          </div>
+          <p id="feedback-message" class="form-note" style="margin-top:0.5rem;"></p>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const method = params.get('method');
+      const webhook = params.get('webhook');
+      const savedOrders = JSON.parse(localStorage.getItem('prism_orders') || '[]');
+      const latestOrder = savedOrders[0] || null;
+      const clientEmail = latestOrder && latestOrder.email ? latestOrder.email : null;
+      const message = method === 'upi' ? 'UPI payment detected.' : method === 'card' ? 'Card payment completed.' : method === 'bank' ? 'Bank transfer selected.' : 'Payment session completed.';
+      const successMethod = document.getElementById('success-method');
+      const successEmailNote = document.getElementById('success-email-note');
+      if (successMethod) {
+        successMethod.textContent = webhook === '1' ? 'Payment webhook confirmed the order automatically.' : message;
+      }
+      if (successEmailNote) {
+        successEmailNote.textContent = clientEmail
+          ? `Payment details from ${clientEmail} are prepared for prismproduction7@gmail.com.`
+          : 'Confirmation email is prepared for prismproduction7@gmail.com.';
+      }
+
+      const successStage = document.querySelector('.success-stage');
+      if (successStage) {
+        window.requestAnimationFrame(() => {
+          successStage.classList.add('is-visible');
+        });
+      }
+
+      const successPage = document.querySelector('.order-success-page');
+      if (successPage) {
+        const confettiLayer = document.createElement('div');
+        confettiLayer.className = 'success-confetti-layer';
+        const colours = ['#ffffff', '#9fc8ff', '#68d7c0', '#d8ffe8'];
+
+        for (let i = 0; i < 20; i += 1) {
+          const confetti = document.createElement('span');
+          confetti.className = 'success-confetti-piece';
+          confetti.style.left = `${Math.random() * 100}%`;
+          confetti.style.background = colours[Math.floor(Math.random() * colours.length)];
+          confetti.style.animationDelay = `${Math.random() * 0.35}s`;
+          confetti.style.setProperty('--fall-x', `${Math.random() * 160 - 80}px`);
+          confetti.style.setProperty('--fall-rotate', `${Math.random() * 720 + 360}deg`);
+          confettiLayer.appendChild(confetti);
+        }
+
+        successPage.appendChild(confettiLayer);
+        window.setTimeout(() => confettiLayer.remove(), 2200);
+      }
+    </script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

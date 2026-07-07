@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-signin-client_id" content="379854816930-or0etbcuu6r6ok9ca1i9m2em64efiprk.apps.googleusercontent.com" />
+    <meta
+      name="description"
+      content="Order your premium digital experience from Prism Production. Book cinematic video, 3D motion, and web design projects directly."
+    />
+    <meta name="theme-color" content="#02060d" />
+    <title>Order Request | Prism Production</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+      /* Order Page Specific Styles for Medium Professional Filling Area */
+      .order-page-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 120px 20px 60px; /* Accounts for fixed glass-nav */
+        background: radial-gradient(circle at 50% 0%, #0a1128 0%, #02060d 100%);
+      }
+
+      .medium-form-container {
+        width: 100%;
+        max-width: 760px; /* Medium size constraint */
+        margin: 0 auto;
+      }
+
+      .order-header-text {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .order-header-text h1 {
+        font-size: 2.5rem;
+        margin: 0.5rem 0;
+      }
+
+      .order-header-text p {
+        color: #a0a0a0;
+        font-size: 1.1rem;
+        max-width: 500px;
+        margin: 0 auto;
+      }
+
+      .professional-form {
+        padding: 3rem;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+        backdrop-filter: blur(16px);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .form-section-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #ffffff;
+        margin: 2rem 0 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .form-section-title:first-of-type {
+        margin-top: 0;
+      }
+
+      .grid-2-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .field.full {
+        grid-column: 1 / -1;
+      }
+
+      .field label {
+        font-size: 0.9rem;
+        color: #d1d5db;
+        font-weight: 500;
+      }
+
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        color: #fff;
+        font-family: inherit;
+        font-size: 1rem;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus {
+        outline: none;
+        border-color: #ffffff;
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+      }
+
+      .submit-area {
+        margin-top: 2rem;
+        text-align: center;
+      }
+
+      .submit-area .btn-accent {
+        width: 100%;
+        padding: 1rem;
+        font-size: 1.1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        border: none;
+        font-weight: 600;
+      }
+
+      .contact-alternative {
+        text-align: center;
+        margin-top: 1.5rem;
+        font-size: 0.9rem;
+        color: #a0a0a0;
+      }
+
+      .contact-alternative a {
+        color: #ffffff;
+        text-decoration: underline;
+      }
+
+      @media (max-width: 600px) {
+        .grid-2-col {
+          grid-template-columns: 1fr;
+        }
+        .professional-form {
+          padding: 2rem 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <header class="glass-nav">
+      <div class="nav-container">
+        <a href="index.html" class="logo">Prism.</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html#services">What We Offer</a>
+          <a href="index.html#portfolio">Portfolio</a>
+          <a href="index.html#reviews">Client Reviews</a>
+          <a href="index.html#team">About</a>
+          <a href="index.html#work">Process</a>
+          <a href="index.html#order">Order</a>
+          <a href="index.html#help-center">Help Center</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn-secondary" href="tel:+917858944993">Call Support</a>
+          <a class="btn-accent" href="index.html" rel="noopener noreferrer">Back to Home</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Order Area -->
+    <main class="order-page-wrapper">
+      <div class="medium-form-container">
+        
+        <div class="order-header-text">
+          <span class="eyebrow">Project Request</span>
+          <h1>Start your project</h1>
+          <p>Fill out the details below. We will review your brief and reply with a tailored quote within 1-2 hours.</p>
+        </div>
+
+        <div class="order-auth-shell" style="margin-bottom:1rem;">
+          <div id="auth-logged-out" class="order-auth-state">
+            <p>Login with Google before placing order so your order history stays safely linked to your email.</p>
+            <div data-google-login-button="default"></div>
+          </div>
+          <div id="auth-logged-in" class="order-auth-state" style="display:none;">
+            <p>Signed in as <strong id="auth-user-name">Google user</strong> (<span id="auth-user-email"></span>)</p>
+            <button id="logout-button" class="btn-secondary btn-sm" type="button">Logout</button>
+          </div>
+          <p id="auth-message" class="contact-alternative" style="margin-top:0.5rem;"></p>
+        </div>
+
+        <form id="order-form" class="professional-form">
+          <!-- Section 1: Contact Info -->
+          <h3 class="form-section-title">1. Contact Information</h3>
+          <div class="grid-2-col">
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input id="name" name="name" type="text" placeholder="John Doe" required />
+            </div>
+            <div class="field">
+              <label for="phone">Contact Number</label>
+              <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" required />
+            </div>
+            <div class="field full">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="you@company.com" required />
+            </div>
+          </div>
+
+          <!-- Section 2: Project Details -->
+          <h3 class="form-section-title">2. Project Details</h3>
+          <div class="grid-2-col">
+            <div class="field">
+              <label for="service">Core Service Needed</label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>Select a service...</option>
+                <option>Video Editing</option>
+                <option>3D Modeling</option>
+                <option>Motion Graphics</option>
+                <option>Web Design</option>
+                <option>Full Brand Package</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="budget">Estimated Budget</label>
+              <input id="budget" name="budget" type="text" placeholder="e.g. ₹10k - ₹25k" />
+            </div>
+            <div class="field">
+              <label for="urgency">Timeline / Urgency</label>
+              <select id="urgency" name="urgency">
+                <option>Standard (Flexible)</option>
+                <option>Fast (Within a week)</option>
+                <option>Rush (Within 24-48 hours)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="deadline">Hard Deadline (Optional)</label>
+              <input id="deadline" name="deadline" type="date" placeholder="DD/MM/YYYY" />
+            </div>
+          </div>
+
+          <!-- Section 3: Creative Brief -->
+          <h3 class="form-section-title">3. Creative Brief</h3>
+          <div class="field full">
+            <label for="reference">Reference Links (Drive, YouTube, etc.)</label>
+            <input id="reference" name="reference" type="url" placeholder="Paste inspiration or asset links here" />
+          </div>
+          <div class="field full">
+            <label for="brief">Project Description</label>
+            <textarea id="brief" name="brief" rows="4" placeholder="Describe your goals, preferred style, and specific deliverables needed..." required></textarea>
+          </div>
+
+          <div class="submit-area">
+            <button class="btn-accent" type="submit">Submit Project Request</button>
+            <a class="btn-secondary" href="payment.html" style="margin-top: 0.8rem; width: 100%;">Go to Payment Page</a>
+            <a class="btn-secondary" href="orders.html" style="margin-top: 0.8rem; width: 100%;">View My Orders</a>
+            <p class="contact-alternative">
+              Your request is forwarded as an email to <strong>prismproduction7@gmail.com</strong>. It is also saved locally in your browser for the Orders history tab.<br />
+              Need immediate assistance? <a href="https://wa.me/7858944993" target="_blank" rel="noopener noreferrer">Message us directly on WhatsApp</a>.<br />
+              <a href="payment.html">View payment options and book your deposit</a>.
+            </p>
+          </div>
+        </form>
+
+      </div>
+    </main>
+
+    <div id="order-success-overlay" class="order-success-overlay" aria-hidden="true">
+      <div class="order-success-card" role="dialog" aria-modal="true" aria-labelledby="order-success-title">
+        <button class="linkedin-popup-close" aria-label="Close" data-close="true">×</button>
+        <div class="success-pill">Confirmed</div>
+        <div class="success-icon">✓</div>
+        <h3 id="order-success-title" class="order-success-title">Order placed successfully</h3>
+        <p class="order-success-copy">Your request is safely saved and your project confirmation is ready to review.</p>
+        <div class="order-success-details">
+          <div><strong data-order-id>Order #000000</strong></div>
+          <div><strong data-order-name>Client</strong></div>
+          <div><strong data-order-service>Project request</strong></div>
+        </div>
+        <div class="order-success-actions">
+          <button class="btn-secondary" type="button" data-send-order-mail="true">Send Order Mail Now</button>
+          <button class="btn-secondary" type="button" data-send-whatsapp="true">📱 Send via WhatsApp</button>
+          <a class="btn-accent" href="orders.html">View My Orders</a>
+          <a class="btn-secondary" href="payment.html">Pay Deposit</a>
+          <button class="btn-secondary" type="button" data-close="true">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="order-email-draft-modal" class="order-email-draft-modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="order-email-draft-backdrop"></div>
+      <div class="order-email-draft-card">
+        <button class="linkedin-popup-close" aria-label="Close" data-close="true">×</button>
+        <div class="order-email-draft-header">
+          <h3>Email Draft Preview</h3>
+          <p>Ready to send to <strong>prismproduction7@gmail.com</strong></p>
+        </div>
+        <div class="order-email-draft-content">
+          <div class="email-field">
+            <label>To:</label>
+            <div class="email-value">prismproduction7@gmail.com</div>
+          </div>
+          <div class="email-field">
+            <label>Subject:</label>
+            <div id="draft-subject" class="email-value"></div>
+          </div>
+          <div class="email-field">
+            <label>Message:</label>
+            <div id="draft-message" class="email-body"></div>
+          </div>
+        </div>
+        <div class="order-email-draft-actions">
+          <button class="btn-accent" type="button" data-confirm-send="true">Send This Email</button>
+          <button class="btn-secondary" type="button" data-close="true">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="linkedin-popup" class="linkedin-popup" aria-hidden="true">
+      <div class="linkedin-popup-backdrop" data-close="true"></div>
+      <div class="linkedin-popup-card" role="dialog" aria-modal="true" aria-labelledby="linkedin-popup-title">
+        <button class="linkedin-popup-close" aria-label="Close" data-close="true">×</button>
+        <div class="linkedin-popup-icon">in</div>
+        <span class="eyebrow">Follow us on LinkedIn</span>
+        <h3 id="linkedin-popup-title">Stay connected with Prism Production</h3>
+        <p>Follow our company page for updates, launches, and premium creative work.</p>
+        <div class="linkedin-popup-actions">
+          <a class="btn-accent" href="https://www.linkedin.com/company/135094143" target="_blank" rel="noopener noreferrer">Follow Now</a>
+          <button class="btn-secondary" data-close="true">Maybe later</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="js/main.js"></script>
+
+  </body>
+</html>

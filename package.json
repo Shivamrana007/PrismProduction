@@ -1,0 +1,20 @@
+{
+  "name": "prism-render-tools",
+  "version": "1.0.0",
+  "description": "Prism Production site + tools",
+  "main": "server.js",
+  "scripts": {
+    "render": "node tools/render-prism.js --url=http://localhost:8000/export/prism-capture.html --out=prism-intro.mp4 --duration=5 --fps=30",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "render-prism": "tools/render-prism.js"
+  },
+  "dependencies": {
+    "google-auth-library": "^9.15.1",
+    "puppeteer": "^21.3.0"
+  }
+}

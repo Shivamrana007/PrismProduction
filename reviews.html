@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Client Reviews | Prism Production</title>
+    <meta name="description" content="Read what clients say about Prism Production’s premium creative work and professional delivery." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="glass-nav">
+      <div class="nav-container">
+        <a href="index.html" class="logo">Prism Production</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="services.html">What We Offer</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="reviews.html">Client Reviews</a>
+          <a href="about.html">About</a>
+          <a href="order.html">Order</a>
+          <a href="help-center.html">Help Center</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn-secondary" href="tel:+917858944993">Call Support</a>
+          <a class="btn-accent" href="order.html">Book Your Project</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section-padding page-hero-section">
+        <div class="container page-hero">
+          <div class="page-hero-copy">
+            <span class="eyebrow">Client Reviews</span>
+            <h1>Trusted by founders and fast-moving brands.</h1>
+            <p>Our clients value the balance of cinematic quality, clear communication, and dependable delivery. Share your feedback to help us keep improving the brand experience.</p>
+            <div class="hero-btns">
+              <a class="btn-accent" href="order.html">Start a Project</a>
+              <a class="btn-secondary" href="portfolio.html">See Our Work</a>
+              <button class="btn-secondary" type="button" data-open-feedback="true">Give Feedback</button>
+            </div>
+          </div>
+          <div class="glass-card page-hero-media">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="Professional team discussing client feedback" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section-padding">
+        <div class="container">
+          <div class="client-logos glass-card">
+            <span class="eyebrow">Trusted By</span>
+            <div class="logo-row">
+              <a class="logo-pill logo-slot" href="portfolio.html" target="_blank" rel="noopener noreferrer">
+                <span class="logo-slot-label">4Square</span>
+                <span class="logo-slot-subtext">Client logo slot</span>
+              </a>
+              <a class="logo-pill logo-slot" href="portfolio.html" target="_blank" rel="noopener noreferrer">
+                <span class="logo-slot-label">Orants AI</span>
+                <span class="logo-slot-subtext">Client logo slot</span>
+              </a>
+              <a class="logo-pill logo-slot" href="portfolio.html" target="_blank" rel="noopener noreferrer">
+                <span class="logo-slot-label">Marketing Poet</span>
+                <span class="logo-slot-subtext">Client logo slot</span>
+              </a>
+              <a class="logo-pill logo-slot" href="portfolio.html" target="_blank" rel="noopener noreferrer">
+                <span class="logo-slot-label">Prism Studio</span>
+                <span class="logo-slot-subtext">Client logo slot</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-padding">
+        <div class="container page-grid reviews-grid">
+          <article class="glass-card page-card review-card">
+            <div class="review-stars">★★★★★</div>
+            <h3>4Square Digital</h3>
+            <p>“Prism delivered premium-quality edits and polished creative direction that elevated our campaign instantly.”</p>
+            <div class="review-rating">4.9/5.0</div>
+          </article>
+          <article class="glass-card page-card review-card">
+            <div class="review-stars">★★★★★</div>
+            <h3>Orants AI</h3>
+            <p>“The motion and visual storytelling felt sharp, premium, and incredibly brand-aligned.”</p>
+            <div class="review-rating">4.7/5.0</div>
+          </article>
+          <article class="glass-card page-card review-card">
+            <div class="review-stars">★★★★★</div>
+            <h3>The Marketing Poet</h3>
+            <p>“Every detail looked intentional. The final output felt cinematic, refined, and ready for launch.”</p>
+            <div class="review-rating">5.0/5.0</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-padding">
+        <div class="container">
+          <div class="section-title">
+            <span class="eyebrow">Latest Submitted Feedback</span>
+            <h2>Real client feedback from completed orders.</h2>
+            <p>These ratings and comments are submitted after successful payment confirmation.</p>
+          </div>
+          <div id="submitted-feedback-list" class="reviews-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="feedback-popup" class="site-modal" aria-hidden="true">
+      <div class="site-modal-backdrop" data-close-feedback="true"></div>
+      <div class="site-modal-body feedback-modal-body" role="dialog" aria-modal="true" aria-labelledby="feedback-popup-title">
+        <button class="site-modal-close" type="button" aria-label="Close" data-close-feedback="true">×</button>
+        <span class="eyebrow">Share Feedback</span>
+        <h2 id="feedback-popup-title">Help us improve Prism Production</h2>
+        <p>Your review helps our brand improvise quality, communication, and delivery standards.</p>
+        <form id="feedback-form" class="feedback-form">
+          <input id="feedback-rating" type="hidden" name="rating" value="0" />
+          <div class="feedback-stars" role="radiogroup" aria-label="Rate your experience out of 5">
+            <button type="button" class="feedback-star" data-star="1" aria-label="1 star">☆</button>
+            <button type="button" class="feedback-star" data-star="2" aria-label="2 stars">☆</button>
+            <button type="button" class="feedback-star" data-star="3" aria-label="3 stars">☆</button>
+            <button type="button" class="feedback-star" data-star="4" aria-label="4 stars">☆</button>
+            <button type="button" class="feedback-star" data-star="5" aria-label="5 stars">☆</button>
+          </div>
+          <textarea id="feedback-comment" name="comment" rows="4" placeholder="Write your feedback" required></textarea>
+          <div class="site-modal-actions">
+            <button class="btn-accent" type="submit">Submit Feedback</button>
+            <button class="btn-secondary" type="button" data-close-feedback="true">Skip</button>
+          </div>
+          <p id="feedback-message" class="form-note" style="margin-top:0.5rem;"></p>
+        </form>
+      </div>
+    </div>
+
+    <div id="linkedin-popup" class="linkedin-popup" aria-hidden="true">
+      <div class="linkedin-popup-backdrop" data-close="true"></div>
+      <div class="linkedin-popup-card" role="dialog" aria-modal="true" aria-labelledby="linkedin-popup-title">
+        <button class="linkedin-popup-close" aria-label="Close" data-close="true">×</button>
+        <div class="linkedin-popup-icon">in</div>
+        <span class="eyebrow">Follow us on LinkedIn</span>
+        <h3 id="linkedin-popup-title">Stay connected with Prism Production</h3>
+        <p>Follow our company page for updates, launches, and premium creative work.</p>
+        <div class="linkedin-popup-actions">
+          <a class="btn-accent" href="https://www.linkedin.com/company/135094143" target="_blank" rel="noopener noreferrer">Follow Now</a>
+          <button class="btn-secondary" data-close="true">Maybe later</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

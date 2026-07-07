@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-signin-client_id" content="379854816930-or0etbcuu6r6ok9ca1i9m2em64efiprk.apps.googleusercontent.com" />
+    <title>Payment History | Prism Production</title>
+    <meta name="description" content="Track your Prism Production payment status with automatic confirmation checks and recent payment timeline." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="payment-history-page">
+    <header class="glass-nav">
+      <div class="nav-container">
+        <a href="index.html" class="logo">Prism Production</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="services.html">What We Offer</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="reviews.html">Client Reviews</a>
+          <a href="about.html">About</a>
+          <a href="orders.html">My Orders</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn-secondary" href="payment.html">Make New Payment</a>
+          <a class="btn-accent" href="order.html">Book Your Project</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section-padding payment-history-hero">
+        <div class="container">
+          <div class="section-title">
+            <span class="eyebrow">Payment History</span>
+            <h1>Track payment confirmations in real time.</h1>
+            <p id="payment-history-checker" class="payment-help-text">Checking latest payment confirmations...</p>
+          </div>
+
+          <article class="glass-card payment-history-latest" id="payment-history-latest">
+            <h3>Latest payment status</h3>
+            <p class="payment-help-text">No payment updates yet.</p>
+          </article>
+
+          <section class="glass-card payment-history-log">
+            <div class="payment-history-log-head">
+              <h3>Recent Payment Timeline</h3>
+              <p class="payment-help-text">This list auto-refreshes and marks paid/captured events automatically.</p>
+            </div>
+            <div id="payment-history-list" class="payment-history-list">
+              <div class="order-history-empty">Loading payment timeline...</div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="js/main.js"></script>
+
+    <!-- UPI Pay Modal (payment-history page) -->
+    <div id="upi-pay-modal" class="upi-pay-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="upi-pay-modal-title">
+      <div class="upi-pay-modal-backdrop" data-close-upi-modal></div>
+      <div class="upi-pay-modal-card">
+        <button class="linkedin-popup-close" aria-label="Close" data-close-upi-modal>×</button>
+        <span class="eyebrow">Complete Your Payment</span>
+        <h3 id="upi-pay-modal-title">Scan or Open UPI App</h3>
+        <p id="upi-pay-modal-order-ref" class="payment-help-text" style="margin-bottom:0.5rem;"></p>
+
+        <!-- QR (desktop) -->
+        <div class="upi-pay-modal-qr-wrap" id="upi-pay-modal-qr-wrap">
+          <img id="upi-pay-modal-qr" src="" alt="UPI QR Code" class="upi-pay-modal-qr-img" loading="lazy" />
+          <p class="payment-help-text" style="margin-top:0.45rem;font-size:0.8rem;">Scan with any UPI app</p>
+        </div>
+
+        <!-- UPI ID copy row -->
+        <div class="payment-history-upi-box" style="justify-content:center;margin-top:0.75rem;">
+          <p class="payment-history-upi-id" style="margin:0;">
+            <strong>UPI ID:</strong>
+            <span class="upi-id-value" id="upi-pay-modal-id">shiburana1810@oksbi</span>
+            <button class="btn-ghost btn-xs" id="upi-pay-modal-copy" type="button">Copy</button>
+          </p>
+        </div>
+
+        <!-- Mobile deep link button -->
+        <a id="upi-pay-modal-open-app" class="btn-accent" href="#" rel="noopener" style="display:none;margin-top:1rem;width:100%;text-align:center;">Open UPI App to Pay</a>
+
+        <div class="upi-pay-modal-actions">
+          <button id="upi-pay-modal-confirm" class="btn-accent" type="button">I Have Paid — Confirm Now</button>
+          <button class="btn-secondary" type="button" data-close-upi-modal>Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Success Modal -->
+    <div id="payment-success-modal" class="payment-success-modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="payment-success-modal-backdrop"></div>
+      <div class="payment-success-modal-card">
+        <div class="payment-success-check-icon">✓</div>
+        <h2 class="payment-success-title">Payment Confirmed!</h2>
+        <p class="payment-success-message">Your payment has been marked complete.<br>Receipt email sent to <strong>prismproduction7@gmail.com</strong></p>
+        <a href="orders.html" class="btn-accent" style="display:inline-block;margin-top:1.5rem;">View My Orders</a>
+      </div>
+    </div>
+  </body>
+</html>

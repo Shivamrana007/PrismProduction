@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-signin-client_id" content="379854816930-or0etbcuu6r6ok9ca1i9m2em64efiprk.apps.googleusercontent.com" />
+    <title>Secure Payment | Prism Production</title>
+    <meta name="description" content="Pay your project deposit securely with UPI, card, or bank transfer options from Prism Production." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="payment-page">
+    <header class="glass-nav">
+      <div class="nav-container">
+        <a href="index.html" class="logo">Prism Production</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="services.html">What We Offer</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="reviews.html">Client Reviews</a>
+          <a href="about.html">About</a>
+          <a href="orders.html">My Orders</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn-secondary" href="tel:+917858944993">Call Support</a>
+          <a class="btn-accent" href="order.html">Book Your Project</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section-padding payment-hero">
+        <div class="container">
+          <div class="payment-hero-copy">
+            <span class="eyebrow">Secure Payment</span>
+            <h1>Pick a payment method and complete checkout.</h1>
+            <p>Use UPI, bank transfer, or card checkout. On mobile, UPI opens directly in your app. On desktop, the QR stays visible in the payment card.</p>
+            <div class="hero-btns">
+              <a class="btn-secondary" href="orders.html">View My Orders</a>
+              <a class="btn-secondary" href="mailto:prismproduction7@gmail.com?subject=Payment%20Help%20Request&body=Hello%20Prism%20Production%2C%20I%20need%20help%20with%20payment%20setup%20on%20the%20website." target="_blank" rel="noopener noreferrer">Need support</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-padding">
+        <div class="container">
+          <div class="section-title">
+            <span class="eyebrow">Payment Options</span>
+            <h2>Choose UPI, bank transfer, or card.</h2>
+            <p>Your session stays active for 5 minutes. Complete the payment and you’ll be redirected to the payment history page.</p>
+          </div>
+
+          <div id="payment-options" class="payment-grid">
+            <article class="glass-card payment-card">
+              <div class="payment-card-body">
+                <span class="eyebrow">UPI</span>
+                <h3>Pay with UPI</h3>
+                <p>Open your UPI app on mobile or scan the QR on desktop using the studio ID.</p>
+                <div class="contact-actions">
+                  <button class="btn-accent btn-sm" id="select-upi" type="button">Pay with UPI</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-card payment-card">
+              <div class="payment-card-body">
+                <span class="eyebrow">Bank Transfer</span>
+                <h3>Pay from your bank app</h3>
+                <p>Use the account details provided and confirm once the transfer is complete.</p>
+                <div class="contact-actions">
+                  <button class="btn-secondary btn-sm" id="select-bank" type="button">Bank transfer</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-card payment-card">
+              <div class="payment-card-body">
+                <span class="eyebrow">Card</span>
+                <h3>Pay by card</h3>
+                <p>Launch secure Razorpay checkout for credit or debit card payment.</p>
+                <div class="contact-actions">
+                  <button class="btn-secondary btn-sm" id="select-card" type="button">Card checkout</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div id="payment-session-panel" class="glass-card payment-card payment-session-panel" style="display:none;">
+            <div class="payment-card-body">
+              <span class="eyebrow">Payment session</span>
+              <h3 id="session-title">Complete payment in</h3>
+              <p class="payment-countdown"><strong id="payment-timer">05:00</strong></p>
+              <div id="payment-status-banner" class="payment-status-banner" hidden></div>
+              <div id="payment-proof-debug" class="payment-proof-debug" hidden></div>
+              <div id="session-notice" class="payment-session-notice"></div>
+
+              <div id="upi-panel" class="payment-method-panel" style="display:none;">
+                <div class="payment-method-box">
+                  <p><strong>UPI ID:</strong> shiburana1810@oksbi</p>
+                  <p><strong>Payment URI:</strong> upi://pay?pa=shiburana1810@oksbi&pn=shibu%20rana&aid=uGICAgOC5wPirYQ</p>
+                </div>
+                <div class="payment-qr-card" id="upi-qr-card">
+                  <a id="upi-link" href="upi://pay?pa=shiburana1810@oksbi&pn=shibu%20rana&aid=uGICAgOC5wPirYQ">
+                    <img id="upi-inline-qr" src="assets/payment/upi-qr.jpg" alt="Pay with UPI QR" />
+                  </a>
+                  <div>
+                    <p><strong>Tap the QR or button</strong></p>
+                    <p>Open your UPI app and complete the transfer.</p>
+                  </div>
+                </div>
+                <p id="upi-mobile-hint" class="payment-help-text">Mobile users will be sent to the UPI app, then can return here to tap <strong>I have paid</strong>.</p>
+                <div class="contact-actions">
+                  <button class="btn-accent btn-sm" id="pay-upi-button" type="button">Open UPI app</button>
+                  <button class="btn-secondary btn-sm" id="show-upi-image-button" type="button">Show QR image</button>
+                  <button class="btn-accent btn-sm" id="confirm-upi-payment-button" type="button">I have paid</button>
+                </div>
+              </div>
+
+              <div id="bank-panel" class="payment-method-panel" style="display:none;">
+                <div class="payment-method-box">
+                  <p><strong>Account number:</strong> 1234567890</p>
+                  <p><strong>IFSC:</strong> SBIN0000000</p>
+                  <p><strong>Note:</strong> Mention your name and project reference.</p>
+                </div>
+                <div class="contact-actions">
+                  <button class="btn-accent btn-sm" id="bank-confirm-button" type="button">I have paid</button>
+                </div>
+              </div>
+
+              <div id="card-panel" class="payment-method-panel" style="display:none;">
+                <div class="payment-method-box">
+                  <p><strong>Card Payment</strong></p>
+                  <p>Use the secure Razorpay checkout to pay via credit or debit card instantly.</p>
+                </div>
+                <div class="contact-actions">
+                  <button class="btn-accent btn-sm" id="card-checkout-button" type="button">Pay with Card</button>
+                </div>
+              </div>
+
+              <p class="payment-help-text">Complete the flow from your app, then press confirm to mark payment done and proceed to success.</p>
+              <div class="contact-actions">
+                <button class="btn-secondary btn-sm" id="payment-cancel-button" type="button">Cancel session</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="upi-modal" class="payment-qr-modal" aria-hidden="true">
+        <div class="payment-qr-modal-content">
+          <button class="payment-qr-modal-close" id="close-upi-modal" aria-label="Close QR image">×</button>
+          <h2>Scan or tap the UPI QR</h2>
+          <img id="upi-modal-qr" src="assets/payment/upi-qr.jpg" alt="UPI QR code for Prism Production" />
+          <p>Open your UPI app and scan the QR code or tap the UPI button to pay to <strong>shiburana1810@oksbi</strong>.</p>
+          <div class="contact-actions" style="justify-content:center; gap:0.75rem; margin-top:1rem;">
+            <button class="btn-accent btn-sm" id="confirm-upi-payment-modal-button" type="button">I have paid</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="section-padding">
+        <div class="container">
+          <div class="glass-card payment-card payment-confirmation">
+            <div class="payment-card-body">
+              <span class="eyebrow">Receipt & Confirmation</span>
+              <h3>Thank you message for your client</h3>
+              <p>“Thank you so much for choosing Prism Production. Your payment has been received successfully and we’re excited to begin your project. We’ll keep you updated every step of the way and send your confirmation details shortly.”</p>
+              <div class="contact-actions">
+                <a class="btn-accent btn-sm" href="mailto:prismproduction7@gmail.com?subject=Payment%20Proof%20Submitted&body=Hello%20Prism%20Production%2C%20I%20have%20completed%20my%20payment.%20Please%20confirm%20my%20booking." target="_blank" rel="noopener noreferrer">Email payment proof</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

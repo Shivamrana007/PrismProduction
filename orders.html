@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-signin-client_id" content="379854816930-or0etbcuu6r6ok9ca1i9m2em64efiprk.apps.googleusercontent.com" />
+    <title>My Orders | Prism Production</title>
+    <meta name="description" content="Track your confirmed project orders and payment steps with Prism Production." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="orders-page">
+    <header class="glass-nav">
+      <div class="nav-container">
+        <a href="index.html" class="logo">Prism Production</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="services.html">What We Offer</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="reviews.html">Client Reviews</a>
+          <a href="about.html">About</a>
+          <a href="orders.html">My Orders</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn-secondary" href="tel:+917858944993">Call Support</a>
+          <a class="btn-accent" href="order.html">New Order</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section-padding">
+        <div class="container">
+          <div class="section-title">
+            <span class="eyebrow">My Orders</span>
+            <h1>Your orders at a glance.</h1>
+            <p>Every order you place is saved here with a confirmation status so you can review your request anytime.</p>
+          </div>
+
+          <div class="order-auth-shell">
+            <div id="auth-logged-out" class="order-auth-state" style="opacity: 1; transition: opacity 0.2s ease-in-out;">
+              <p>Login with your Google email to unlock and save your complete order history.</p>
+              <div data-google-login-button></div>
+            </div>
+            <div id="auth-logged-in" class="order-auth-state" style="display: none; opacity: 0; transition: opacity 0.2s ease-in-out;">
+              <p>Signed in as <strong id="auth-user-name">Google user</strong> (<span id="auth-user-email"></span>)</p>
+              <button id="logout-button" class="btn-secondary btn-sm" type="button">Logout</button>
+            </div>
+            <p id="auth-message" class="form-note" style="margin-top:0.75rem; color:var(--text-secondary);"></p>
+          </div>
+
+          <div id="orders-login-gate" class="order-history-empty" style="display:none; margin-top:1rem;">
+            Please login with Google to view your saved orders.
+          </div>
+
+          <div id="orders-list" class="orders-list"></div>
+          <div id="orders-empty-message" class="order-history-empty">You haven’t ordered anything yet. Place your first order now to accelerate your brand and see it listed here immediately.</div>
+          <p class="form-note" style="margin-top:1rem; color:var(--text-secondary);">Once an order is placed, your history will appear here with confirmed status and details.</p>
+
+          <section id="submitted-orders-admin" class="submitted-orders-admin" style="display:none; margin-top:2rem;">
+            <div class="section-title" style="text-align:left; margin-bottom:1rem;">
+              <span class="eyebrow">Admin</span>
+              <h2 style="margin-bottom:0.4rem;">Submitted Orders Tracker</h2>
+              <p>Live list of submitted orders with timestamp and automated mail delivery status.</p>
+            </div>
+            <div id="submitted-orders-list" class="submitted-orders-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
